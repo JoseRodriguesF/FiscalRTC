@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-instrument-serif), 'Georgia', 'Times New Roman', serif;
+}
+
+:root {
+  --color-bg-dark: #0C0C0E;
+  --color-surface-dark: #16161A;
+  --color-surface-elevated: #1F1F25;
+  --color-border-dark: #2C2C35;
+  --color-border-strong: #3E3E4A;
+  --color-fg-white: #FFFFFF;
+  --color-fg-ivory: #F4F1EA;
+  --color-fg-muted: #A1A1AA;
+  --color-accent-green: #0ECB81;
+  --color-accent-brass: #D4A843;
+  --color-accent-red: #F6465D;
+}
+
+body {
+  background-color: #0C0C0E;
+  color: #FFFFFF;
+  font-family: var(--font-geist-sans), 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Blueprint / Ledger Hairline Grid (Railway + Livro-Razão aesthetic) */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(200, 178, 130, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 178, 130, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-ledger-lines {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px
+  );
+  background-size: 100% 32px;
+}
+
+/* Seamless blending for copperplate engravings on dark obsidian */
+.engraving-blend {
+  mix-blend-mode: screen;
+  filter: contrast(1.22) brightness(0.95);
+}
+
+.engraving-mask-radial {
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 98%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 98%);
+}
+
+/* Editorial dashed dividers (Hermes Agent aesthetic) */
+.dashed-rule {
+  border-style: dashed;
+  border-color: rgba(200, 178, 130, 0.22);
+}
+
+/* Tabular numbers for accounting precision */
+.tabular-fiscal {
+  font-variant-numeric: tabular-nums;
+}

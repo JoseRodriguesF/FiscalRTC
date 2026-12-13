@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PlanTier {
+  FREE
+  STARTER
+  PRO
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  name          String
+  googleId      String?        @unique
+  avatarUrl     String?
+  documentCnpj  String?
+  companyName   String?
+  planTier      PlanTier       @default(FREE)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  apiKeys       ApiKey[]
+  subscriptions Subscription[]
+  auditLogs     AuditLog[]
+}
+
+model ApiKey {
+  id               String     @id @default(uuid())
+  userId           String
+  user             User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  keyPrefix        String
+  keyHash          String     @unique
+  label            String     @default("Chave Principal MCP")
+  isActive         Boolean    @default(true)
+  dailyUsage       Int        @default(0)
+  monthlyUsage     Int        @default(0)
+  lastDailyReset   String     // YYYY-MM-DD (BRT)
+  lastMonthlyReset String     // YYYY-MM
+  lastUsedAt       DateTime?
+  lastHarness      String?
+  createdAt        DateTime   @default(now())
+  auditLogs        AuditLog[]
+
+  @@index([userId])
+}
+
+model Subscription {
+  id            String             @id @default(uuid())
+  userId        String
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planTier      PlanTier
+  priceBrl      Int                // 0, 29, 69, 129
+  paymentMethod String             // PIX, CARD
+  status        SubscriptionStatus @default(ACTIVE)
+  externalRef   String?
+  currentPeriodEnd DateTime
+  createdAt     DateTime           @default(now())
+}
+
+model AuditLog {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  apiKeyId      String
+  apiKey        ApiKey   @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+  toolName      String
+  suiteNumber   Int
+  itemsCount    Int      @default(1)
+  httpStatus    Int
+  latencyMs     Int
+  harnessClient String   @default("MCP Client")
+  errorCode     String?
+  summary       String
+  createdAt     DateTime @default(now())
+
+  @@index([userId, createdAt])
+}

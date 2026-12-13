@@ -1,0 +1,9 @@
+[submodule "rtc-headless/engines/calculadora-rtc-gerador-danfse"]
+	path = rtc-headless/engines/calculadora-rtc-gerador-danfse
+	url = https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse.git
+[submodule "rtc-headless/engines/calculadora-rtc-regime-regular"]
+	path = rtc-headless/engines/calculadora-rtc-regime-regular
+	url = https://github.com/ReceitaFederal/calculadora-rtc-regime-regular.git
+[submodule "rtc-headless/engines/calculadora-rtc-simples-nacional"]
+	path = rtc-headless/engines/calculadora-rtc-simples-nacional
+	url = https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional.git
